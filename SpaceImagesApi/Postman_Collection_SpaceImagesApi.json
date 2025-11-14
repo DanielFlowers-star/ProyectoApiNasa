@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "SpaceImagesApi",
+    "_postman_id": "a1111111-b222-4333-8444-cccccccccccc",
+    "description": "Colección para probar SpaceImageServlet",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar todos",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/spaceimage?action=getAll"
+      }
+    },
+    {
+      "name": "Obtener por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/spaceimage?action=getById&id=1"
+      }
+    },
+    {
+      "name": "Buscar",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/spaceimage?action=search&query=APOD"
+      }
+    },
+    {
+      "name": "Consultar APOD (externa)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/spaceimage?action=getExternal&date=2025-01-01"
+      }
+    },
+    {
+      "name": "Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "url": "{{base}}/spaceimage?action=create",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "codigoRegistro",
+              "value": "APOD-20250101"
+            },
+            {
+              "key": "titulo",
+              "value": "Sample"
+            },
+            {
+              "key": "fecha",
+              "value": "2025-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Actualizar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "url": "{{base}}/spaceimage?action=update&id=1",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "codigoRegistro",
+              "value": "APOD-20250101"
+            },
+            {
+              "key": "titulo",
+              "value": "Sample Updated"
+            },
+            {
+              "key": "fecha",
+              "value": "2025-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/spaceimage?id=1"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080/SpaceImagesApi"
+    }
+  ]
+}
